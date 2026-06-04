@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Protocol | Lagree30A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─── DESIGN TOKENS — pulled from lagree30a.com ──────────────────────
+   Color:   pure #000000 / #FFFFFF only — zero accent color
+   Type:    Barlow Condensed (all-caps headers) + Playfair Display (italic serif) + Barlow (body)
+   Voice:   terse, confident, luxury fitness — "Fitness Refined."
+   Layout:  full-bleed, editorial, generous whitespace, thin rules
+─────────────────────────────────────────────────────────────────────── */
+:root {
+  --black:  #000000;
+  --white:  #FFFFFF;
+  --gray-5: #F5F5F5;
+  --gray-e: #E8E8E8;
+  --gray-9: #999999;
+  --gray-4: #444444;
+
+  --cond:  'Barlow Condensed', sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  --body:  'Barlow', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── TYPOGRAPHY SYSTEM ──────────────────────────────────────────── */
+.label {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.label-gray { color: var(--gray-9); }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.display-xl {
+  font-family: var(--cond);
+  font-size: clamp(60px, 10vw, 140px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-family: var(--cond);
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.serif-xl {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.serif-lg {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.body-sm {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--gray-4);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────── */
+.rule { border: none; border-top: 1px solid var(--gray-e); }
+.rule-black { border-top-color: var(--black); }
+.full-bleed { width: 100%; }
+section { position: relative; }
+
+/* ─── NAV ────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  background: var(--white);
+  border-bottom: 1px solid var(--black);
+}
+
+.nav-logo {
+  display: flex; align-items: baseline; gap: 0;
+}
+.nav-logo-main {
+  font-family: var(--cond);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.nav-logo-sub {
+  font-family: var(--body);
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-9);
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--gray-e);
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-family: var(--cond);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 0.4; }
+
+.nav-cta {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid var(--black);
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--white); color: var(--black); }
+
+/* ─── HERO ───────────────────────────────────────────────────────── */
+.hero {
+  padding-top: 64px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--black);
+}
+
+.hero-left {
+  background: var(--black);
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 64px);
+}
+
+.hero-left-top {}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 56px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.hero-eyebrow-label {
+  font-family: var(--cond);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.hero-eyebrow-sep { color: rgba(255,255,255,0.15); }
+.hero-eyebrow-studio {
+  font-family: var(--cond);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.hero-headline {
+  font-family: var(--cond);
+  font-size: clamp(64px, 8vw, 108px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+.hero-headline em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.65em;
+  display: block;
+  color: rgba(255,255,255,0.55);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+.hero-sub {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.5);
+  max-width: 340px;
+  margin-bottom: 48px;
+}
+
+.hero-cta-row {
+  display: flex; align-items: center; gap: 24px;
+}
+.btn-white {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--white);
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.btn-white:hover { background: transparent; color: var(--white); }
+.btn-ghost-white {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  background: none; border: none; cursor: pointer;
+  transition: color 0.2s;
+}
+.btn-ghost-white:hover { color: var(--white); }
+
+.hero-left-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px;
+  display: flex; gap: 40px;
+}
+.hero-stat-num {
+  font-family: var(--cond);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+
+/* Hero Right */
+.hero-right {
+  background: var(--white);
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--black);
+}
+
+.hero-right-header {
+  padding: 32px 40px;
+  border-bottom: 1px solid var(--gray-e);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.protocol-list { flex: 1; }
+.protocol-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 28px 40px;
+  border-bottom: 1px solid var(--gray-e);
+  cursor: pointer;
+  transition: background 0.15s;
+  gap: 16px;
+}
+.protocol-item:hover { background: var(--gray-5); }
+.protocol-item:last-child { border-bottom: none; }
+.protocol-item.dimmed { opacity: 0.38; }
+
+.pi-left {}
+.pi-name {
+  font-family: var(--cond);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.pi-compounds {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gray-9);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pi-right {
+  display: flex; align-items: center; gap: 16px;
+  text-align: right;
+}
+.pi-status {
+  font-family: var(--cond);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--gray-e);
+  color: var(--gray-9);
+}
+.pi-status.live {
+  border-color: var(--black);
+  color: var(--black);
+}
+.pi-price {
+  font-family: var(--cond);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  min-width: 56px;
+}
+.pi-price span {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--gray-9);
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ─── MARQUEE STRIP ──────────────────────────────────────────────── */
+.marquee {
+  background: var(--black);
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: none;
+  border-bottom: 1px solid var(--black);
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 24px;
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  padding-right: 24px;
+}
+.marquee-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: inline-block;
+}
+
+/* ─── SECTION: THE METHOD ────────────────────────────────────────── */
+.method-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--black);
+  min-height: 560px;
+}
+.method-left {
+  padding: 80px 64px;
+  border-right: 1px solid var(--black);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.method-right {
+  background: var(--gray-5);
+  padding: 80px 64px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.method-step {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--gray-e);
+}
+.method-step:last-child { border-bottom: none; padding-bottom: 0; }
+.step-num {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--gray-9);
+  width: 24px; flex-shrink: 0;
+  padding-top: 2px;
+}
+.step-content {}
+.step-title {
+  font-family: var(--cond);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.step-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray-4);
+  line-height: 1.7;
+}
+
+/* ─── SECTION: PROTOCOLS FULL ────────────────────────────────────── */
+.protocols-section { border-bottom: 1px solid var(--black); }
+.protocols-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--black);
+}
+.protocols-header-left {
+  padding: 56px 64px;
+  border-right: 1px solid var(--black);
+}
+.protocols-header-right {
+  padding: 56px 64px;
+  display: flex; align-items: flex-end;
+}
+.protocols-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.protocol-card {
+  padding: 40px 40px;
+  border-right: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  transition: background 0.2s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.protocol-card:nth-child(3n) { border-right: none; }
+.protocol-card:hover { background: var(--black); }
+.protocol-card:hover .pc-name { color: var(--white); }
+.protocol-card:hover .pc-compounds { color: rgba(255,255,255,0.4); }
+.protocol-card:hover .pc-desc { color: rgba(255,255,255,0.5); }
+.protocol-card:hover .pc-price { color: var(--white); }
+.protocol-card:hover .pc-per { color: rgba(255,255,255,0.3); }
+.protocol-card:hover .pc-cta { background: var(--white); color: var(--black); }
+.protocol-card:hover .pc-status { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.4); }
+.protocol-card.waitlist { opacity: 0.45; }
+.protocol-card.waitlist:hover { background: var(--gray-5); }
+.protocol-card.waitlist:hover .pc-name,
+.protocol-card.waitlist:hover .pc-price { color: var(--black); }
+.protocol-card.waitlist:hover .pc-compounds,
+.protocol-card.waitlist:hover .pc-desc,
+.protocol-card.waitlist:hover .pc-per { color: var(--gray-4); }
+
+.pc-status {
+  display: inline-block;
+  font-family: var(--cond);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--gray-e);
+  color: var(--gray-9);
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+.pc-status.live { border-color: var(--black); color: var(--black); }
+.pc-name {
+  font-family: var(--cond);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  transition: color 0.2s;
+}
+.pc-compounds {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gray-9);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  transition: color 0.2s;
+}
+.pc-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray-4);
+  line-height: 1.75;
+  margin-bottom: 32px;
+  transition: color 0.2s;
+}
+.pc-footer {
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.pc-price {
+  font-family: var(--cond);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.pc-per {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--gray-9);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+.pc-cta {
+  font-family: var(--cond);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* ─── SECTION: TESTIMONIALS ──────────────────────────────────────── */
+.testimonials-section {
+  border-bottom: 1px solid var(--black);
+  background: var(--white);
+}
+.testimonials-header {
+  padding: 56px 64px 40px;
+  border-bottom: 1px solid var(--gray-e);
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.testimonial-card {
+  padding: 40px;
+  border-right: 1px solid var(--gray-e);
+}
+.testimonial-card:last-child { border-right: none; }
+.testimonial-stars {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+.testimonial-quote {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--black);
+  margin-bottom: 28px;
+}
+.testimonial-meta {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-e);
+}
+.testimonial-initial {
+  width: 32px; height: 32px;
+  border: 1px solid var(--black);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 600;
+}
+.testimonial-name {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.testimonial-track {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--gray-9);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
+
+/* ─── SECTION: FAQ ───────────────────────────────────────────────── */
+.faq-section {
+  border-bottom: 1px solid var(--black);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+.faq-left {
+  padding: 80px 64px;
+  border-right: 1px solid var(--black);
+  position: sticky; top: 64px;
+  height: fit-content;
+}
+.faq-left-title {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.faq-left-sub {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+.faq-left-p {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray-4);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+.btn-black {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid var(--black);
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-black:hover { background: var(--white); color: var(--black); }
+.faq-right { padding: 0 64px; }
+.faq-item {
+  border-bottom: 1px solid var(--gray-e);
+}
+.faq-item:first-child { border-top: 1px solid var(--gray-e); }
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px;
+  padding: 28px 0;
+  cursor: pointer;
+}
+.faq-q:hover .faq-q-text { opacity: 0.5; }
+.faq-q-text {
+  font-family: var(--cond);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: opacity 0.2s;
+}
+.faq-toggle {
+  width: 24px; height: 24px;
+  border: 1px solid var(--gray-e);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  font-weight: 300;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.faq-item.open .faq-toggle {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+.faq-a {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--gray-4);
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.2s;
+  padding-bottom: 0;
+}
+.faq-item.open .faq-a {
+  max-height: 400px;
+  padding-bottom: 28px;
+}
+
+/* ─── SECTION: PRICING TABLE ─────────────────────────────────────── */
+.pricing-section {
+  border-bottom: 1px solid var(--black);
+}
+.pricing-header {
+  padding: 56px 64px 48px;
+  border-bottom: 1px solid var(--black);
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.pricing-table-wrap { padding: 0; }
+.pricing-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--gray-e);
+  transition: background 0.15s;
+}
+.pricing-row:last-child { border-bottom: none; }
+.pricing-row:not(.header):hover { background: var(--gray-5); }
+.pricing-row.header { background: var(--black); }
+.pricing-cell {
+  padding: 20px 40px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.pricing-row:not(.header) .pricing-cell {
+  border-right: 1px solid var(--gray-e);
+}
+.pricing-row:not(.header) .pricing-cell:last-child { border-right: none; }
+.pricing-row.header .pricing-cell:last-child { border-right: none; }
+.pricing-col-head {
+  font-family: var(--cond);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.pricing-track {
+  font-family: var(--cond);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.pricing-compounds-text {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gray-9);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pricing-val {
+  font-family: var(--cond);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.pricing-price-big {
+  font-family: var(--cond);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+.pricing-status-pill {
+  font-family: var(--cond);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--black);
+  display: inline-block;
+  text-align: center;
+  align-self: center;
+}
+.pricing-status-pill.dim {
+  border-color: var(--gray-e);
+  color: var(--gray-9);
+}
+
+/* ─── FOOTER CTA ─────────────────────────────────────────────────── */
+.footer-cta {
+  background: var(--black);
+  padding: 100px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+  border-bottom: 1px solid var(--black);
+}
+.fca-left {}
+.fca-label {
+  font-family: var(--cond);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 20px;
+}
+.fca-title {
+  font-family: var(--cond);
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.fca-title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.65em;
+  display: block;
+  color: rgba(255,255,255,0.4);
+  text-transform: none;
+  line-height: 1.3;
+}
+.fca-right {}
+.fca-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 36px;
+}
+.fca-cta-group { display: flex; flex-direction: column; gap: 12px; }
+.fca-trust {
+  display: flex; gap: 24px; margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.fca-trust-item {
+  font-family: var(--cond);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  display: flex; align-items: center; gap: 6px;
+}
+.fca-trust-item::before {
+  content: '—';
+  color: rgba(255,255,255,0.15);
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 28px 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.footer-brand-name {
+  font-family: var(--cond);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.footer-brand-sub {
+  font-family: var(--body);
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  margin-top: 2px;
+}
+.footer-links-center {
+  display: flex; gap: 24px; list-style: none;
+}
+.footer-links-center a {
+  font-family: var(--cond);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links-center a:hover { color: rgba(255,255,255,0.7); }
+.footer-right {
+  text-align: right;
+}
+.footer-disclaimer {
+  font-size: 9px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.15);
+  line-height: 1.6;
+  max-width: 320px;
+  margin-left: auto;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 48px 28px; min-height: auto; }
+  .hero-right { border-left: none; border-top: 1px solid var(--black); }
+  .protocol-item { padding: 20px 24px; }
+  .method-section { grid-template-columns: 1fr; }
+  .method-left { border-right: none; border-bottom: 1px solid var(--black); padding: 48px 28px; }
+  .method-right { padding: 48px 28px; }
+  .protocols-header { grid-template-columns: 1fr; }
+  .protocols-header-left { padding: 40px 28px; border-right: none; border-bottom: 1px solid var(--black); }
+  .protocols-header-right { padding: 32px 28px; }
+  .protocols-grid { grid-template-columns: 1fr; }
+  .protocol-card { border-right: none !important; }
+  .testimonials-header { padding: 40px 28px 28px; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .testimonial-card { border-right: none; border-bottom: 1px solid var(--gray-e); }
+  .faq-section { grid-template-columns: 1fr; }
+  .faq-left { position: static; padding: 48px 28px; border-right: none; border-bottom: 1px solid var(--black); }
+  .faq-right { padding: 0 28px; }
+  .pricing-header { padding: 40px 28px 32px; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .pricing-row { grid-template-columns: 1fr 1fr; }
+  .pricing-cell:nth-child(3), .pricing-cell:nth-child(4) { display: none; }
+  .footer-cta { grid-template-columns: 1fr; padding: 64px 28px; gap: 40px; }
+  footer { grid-template-columns: 1fr; gap: 20px; padding: 28px 28px; }
+  .footer-brand-name, .footer-links-center, .footer-right { text-align: center; }
+  .footer-disclaimer { margin: 0 auto; }
+  .footer-links-center { justify-content: center; flex-wrap: wrap; }
+}
+
+/* ─── LOAD ANIMATION ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.15s; }
+.d3 { animation-delay: 0.25s; }
+.d4 { animation-delay: 0.38s; }
+.d5 { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-main">Lagree30A</span>
+    <span class="nav-logo-sub">Performance Protocol</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#protocols">Protocols</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">
+    Start My Protocol
+  </button>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-left-top">
+      <div class="hero-eyebrow fade-up d1">
+        <span class="hero-eyebrow-label">Lagree30A</span>
+        <span class="hero-eyebrow-sep">×</span>
+        <span class="hero-eyebrow-studio">Peptiq Med</span>
+      </div>
+
+      <div class="hero-headline fade-up d2">
+        Perform
+        <br>Better.
+        <em>Recover faster. Feel stronger.</em>
+      </div>
+
+      <p class="hero-sub fade-up d3">
+        Physician-supervised peptide protocols built for the demands of Lagree training. Monthly delivery to your door.
+      </p>
+
+      <div class="hero-cta-row fade-up d4">
+        <button class="btn-white" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">
+          Start My Protocol <span>→</span>
+        </button>
+        <button class="btn-ghost-white" onclick="document.getElementById('protocols').scrollIntoView({behavior:'smooth'})">
+          View Protocols
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-left-bottom fade-up d5">
+      <div>
+        <div class="hero-stat-num">4 hr</div>
+        <div class="hero-stat-label">Physician review</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50</div>
+        <div class="hero-stat-label">States covered</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">503A</div>
+        <div class="hero-stat-label">Licensed pharmacy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-header">
+      <span class="label">Select Your Protocol</span>
+      <span class="label label-gray">4 Tracks Available</span>
+    </div>
+
+    <div class="protocol-list">
+      <div class="protocol-item" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">
+        <div class="pi-left">
+          <div class="pi-name">Lean Muscle</div>
+          <div class="pi-compounds">Sermorelin</div>
+        </div>
+        <div class="pi-right">
+          <span class="pi-status live">Live</span>
+          <div class="pi-price">$380<span>/mo</span></div>
+        </div>
+      </div>
+
+      <div class="protocol-item" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">
+        <div class="pi-left">
+          <div class="pi-name">Metabolic Optimization</div>
+          <div class="pi-compounds">Sermorelin + NAD+</div>
+        </div>
+        <div class="pi-right">
+          <span class="pi-status live">Live</span>
+          <div class="pi-price">$400<span>/mo</span></div>
+        </div>
+      </div>
+
+      <div class="protocol-item" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">
+        <div class="pi-left">
+          <div class="pi-name">Longevity</div>
+          <div class="pi-compounds">NAD+ / Epithalon</div>
+        </div>
+        <div class="pi-right">
+          <span class="pi-status live">Live</span>
+          <div class="pi-price">$400<span>/mo</span></div>
+        </div>
+      </div>
+
+      <div class="protocol-item" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">
+        <div class="pi-left">
+          <div class="pi-name">Energy &amp; Mental Performance</div>
+          <div class="pi-compounds">NAD+</div>
+        </div>
+        <div class="pi-right">
+          <span class="pi-status live">Live</span>
+          <div class="pi-price">$380<span>/mo</span></div>
+        </div>
+      </div>
+
+      <div class="protocol-item dimmed">
+        <div class="pi-left">
+          <div class="pi-name">Recovery &amp; Resilience</div>
+          <div class="pi-compounds">BPC-157 / TB-500 — FDA Review July 2026</div>
+        </div>
+        <div class="pi-right">
+          <span class="pi-status">Q4 2026</span>
+          <div class="pi-price" style="color:var(--gray-9)">TBD<span>waitlist</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ════════════════════════════════════════════════════════ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Physician Prescribed <span class="marquee-dot"></span></span>
+    <span class="marquee-item">503A Licensed Pharmacy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Ships to Your Door <span class="marquee-dot"></span></span>
+    <span class="marquee-item">50-State Coverage <span class="marquee-dot"></span></span>
+    <span class="marquee-item">HIPAA Compliant <span class="marquee-dot"></span></span>
+    <span class="marquee-item">LegitScript Certified <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cancel Anytime <span class="marquee-dot"></span></span>
+    <span class="marquee-item">4-Hour Physician Review <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Monthly Auto-Refill <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Physician Prescribed <span class="marquee-dot"></span></span>
+    <span class="marquee-item">503A Licensed Pharmacy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Ships to Your Door <span class="marquee-dot"></span></span>
+    <span class="marquee-item">50-State Coverage <span class="marquee-dot"></span></span>
+    <span class="marquee-item">HIPAA Compliant <span class="marquee-dot"></span></span>
+    <span class="marquee-item">LegitScript Certified <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cancel Anytime <span class="marquee-dot"></span></span>
+    <span class="marquee-item">4-Hour Physician Review <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Monthly Auto-Refill <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ THE METHOD ════════════════════════════════════════════════════ -->
+<section class="method-section" id="how-it-works">
+  <div class="method-left">
+    <div>
+      <div class="label" style="margin-bottom:20px">The Process</div>
+      <div class="display-lg" style="margin-bottom:12px">From consult</div>
+      <div class="serif-xl" style="margin-bottom:36px"><em>to your doorstep.</em></div>
+      <p class="body-sm" style="max-width:340px">
+        Lagree is physically demanding. This protocol is designed to match that demand — faster recovery, better output, longer career doing what you love.
+      </p>
+    </div>
+    <div>
+      <hr class="rule" style="margin-bottom:16px">
+      <span class="label label-gray">No office visits. No pharmacy trips. No guesswork.</span>
+    </div>
+  </div>
+
+  <div class="method-right">
+    <div>
+      <div class="method-step">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <div class="step-title">Complete Your Intake</div>
+          <div class="step-desc">5-minute HIPAA-compliant health questionnaire. Medications, history, goals. Done on your phone.</div>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <div class="step-title">Physician Reviews</div>
+          <div class="step-desc">A board-certified MD reviews your intake — typically within 4 hours. They confirm your protocol and issue a prescription.</div>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <div class="step-title">Pharmacy Compounds</div>
+          <div class="step-desc">Your prescription goes to our licensed 503A compounding pharmacy in Florida. Quality-tested. Labeled for you.</div>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">04</span>
+        <div class="step-content">
+          <div class="step-title">Delivered Monthly</div>
+          <div class="step-desc">Arrives 3–5 days after prescription. Auto-renews. Message your clinical team anytime through the member portal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROTOCOLS ═════════════════════════════════════════════════════ -->
+<section class="protocols-section" id="protocols">
+  <div class="protocols-header">
+    <div class="protocols-header-left">
+      <div class="label" style="margin-bottom:16px">Protocol Tracks</div>
+      <div class="display-lg" style="margin-bottom:8px">Select Your</div>
+      <div class="serif-xl"><em>Objective.</em></div>
+    </div>
+    <div class="protocols-header-right">
+      <p class="body-sm" style="max-width:380px">
+        Each track maps to specific compounds selected for your goal. All protocols require a physician consultation. Physician consult is included in your first month subscription.
+      </p>
+    </div>
+  </div>
+
+  <div class="protocols-grid">
+    <!-- Card 1 -->
+    <div class="protocol-card">
+      <span class="pc-status live">Available Now</span>
+      <div class="pc-name">Lean Muscle &amp; Body Composition</div>
+      <div class="pc-compounds">Sermorelin</div>
+      <div class="pc-desc">Supports GH pathways, protein synthesis, and muscle recovery. Designed for members training for visible definition and body recomposition.</div>
+      <div class="pc-footer">
+        <div>
+          <div class="pc-price">$380</div>
+          <div class="pc-per">/month</div>
+        </div>
+        <button class="pc-cta" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">Start</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="protocol-card">
+      <span class="pc-status live">Available Now</span>
+      <div class="pc-name">Metabolic Optimization</div>
+      <div class="pc-compounds">Sermorelin + NAD+</div>
+      <div class="pc-desc">Appetite regulation, blood sugar stability, lean mass preservation. For members who train consistently but have plateaued.</div>
+      <div class="pc-footer">
+        <div>
+          <div class="pc-price">$400</div>
+          <div class="pc-per">/month</div>
+        </div>
+        <button class="pc-cta" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">Start</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="protocol-card">
+      <span class="pc-status live">Available Now</span>
+      <div class="pc-name">Anti-Aging &amp; Longevity</div>
+      <div class="pc-compounds">NAD+ / Epithalon</div>
+      <div class="pc-desc">Cellular repair, mitochondrial function, collagen synthesis, hormonal balance. The 30A longevity stack.</div>
+      <div class="pc-footer">
+        <div>
+          <div class="pc-price">$400</div>
+          <div class="pc-per">/month</div>
+        </div>
+        <button class="pc-cta" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">Start</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="protocol-card">
+      <span class="pc-status live">Available Now</span>
+      <div class="pc-name">Energy &amp; Mental Performance</div>
+      <div class="pc-compounds">NAD+</div>
+      <div class="pc-desc">Neurotransmitter support, cognitive clarity, stress resilience, sustained energy. For the high-performer beyond the studio.</div>
+      <div class="pc-footer">
+        <div>
+          <div class="pc-price">$380</div>
+          <div class="pc-per">/month</div>
+        </div>
+        <button class="pc-cta" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">Start</button>
+      </div>
+    </div>
+
+    <!-- Card 5 — Waitlist -->
+    <div class="protocol-card waitlist">
+      <span class="pc-status">Q4 2026 — Waitlist</span>
+      <div class="pc-name">Recovery &amp; Resilience</div>
+      <div class="pc-compounds">BPC-157 / TB-500</div>
+      <div class="pc-desc">Anti-inflammatory, tissue repair, joint support. FDA Pharmacy Compounding Advisory Committee vote July 23–24. Join the waitlist for first access when approved.</div>
+      <div class="pc-footer">
+        <div>
+          <div class="pc-price" style="color:var(--gray-9)">TBD</div>
+          <div class="pc-per">pending fda</div>
+        </div>
+        <button class="pc-cta" style="background:var(--white);color:var(--black);border:1px solid var(--black)" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">Waitlist</button>
+      </div>
+    </div>
+
+    <!-- Card 6 — CTA -->
+    <div class="protocol-card" id="get-started" style="background:var(--black);cursor:default">
+      <div class="label" style="color:rgba(255,255,255,0.3);margin-bottom:20px">Get Started</div>
+      <div class="serif-lg" style="color:var(--white);font-size:28px;margin-bottom:16px;font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.2">Ready to build your protocol?</div>
+      <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.75;margin-bottom:32px">
+        A physician reviews your intake within 4 hours. Your first protocol ships within a week.
+      </p>
+      <button class="btn-white" style="width:100%;justify-content:center;display:flex;align-items:center;gap:12px">
+        Start My Protocol →
+      </button>
+      <p style="font-size:10px;font-weight:300;color:rgba(255,255,255,0.2);margin-top:16px;letter-spacing:0.5px;text-align:center">
+        Physician consultation required. Results vary. Not FDA approved.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ══════════════════════════════════════════════════ -->
+<section class="testimonials-section">
+  <div class="testimonials-header">
+    <div>
+      <div class="label" style="margin-bottom:12px">Member Results</div>
+      <div class="display-lg">What the studio</div>
+      <div class="serif-xl"><em>is saying.</em></div>
+    </div>
+    <div style="text-align:right">
+      <div class="label label-gray">Verified Members</div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-quote">"Three years of Lagree and I always felt like I was leaving something on the table with recovery. Two months in and my soreness window dropped in half."</div>
+      <div class="testimonial-meta">
+        <div class="testimonial-initial">S</div>
+        <div>
+          <div class="testimonial-name">Sarah M.</div>
+          <div class="testimonial-track">Metabolic Optimization</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-quote">"Skeptical at first. The telehealth process was genuinely easy — ten minutes on my phone, prescription the same day. Protocol arrived four days later."</div>
+      <div class="testimonial-meta">
+        <div class="testimonial-initial">J</div>
+        <div>
+          <div class="testimonial-name">Jamie R.</div>
+          <div class="testimonial-track">Lean Muscle Track</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-quote">"It comes from a licensed pharmacy with a real doctor behind it. That matters to me. This feels like actual healthcare, not something random off the internet."</div>
+      <div class="testimonial-meta">
+        <div class="testimonial-initial">A</div>
+        <div>
+          <div class="testimonial-name">Andrea K.</div>
+          <div class="testimonial-track">Longevity Track</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══════════════════════════════════════════════════════ -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-header">
+    <div>
+      <div class="label" style="margin-bottom:12px">Pricing</div>
+      <div class="display-lg">Simple.</div>
+      <div class="serif-xl"><em>Transparent.</em></div>
+    </div>
+    <p class="body-sm" style="max-width:360px">
+      Monthly subscription. Cancel anytime. First-month physician consult is included. No hidden fees. No pharmacy trips.
+    </p>
+  </div>
+  <div class="pricing-table-wrap">
+    <div class="pricing-row header">
+      <div class="pricing-cell"><span class="pricing-col-head">Protocol</span></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-col-head">Consult</span></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-col-head">Monthly</span></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-col-head">Delivery</span></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-col-head">Status</span></div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell">
+        <div class="pricing-track">Lean Muscle</div>
+        <div class="pricing-compounds-text">Sermorelin</div>
+      </div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">Included</div></div>
+      <div class="pricing-cell"><div class="pricing-price-big">$380</div></div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">3–5 days</div></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-status-pill">Live</span></div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell">
+        <div class="pricing-track">Metabolic</div>
+        <div class="pricing-compounds-text">Sermorelin + NAD+</div>
+      </div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">Included</div></div>
+      <div class="pricing-cell"><div class="pricing-price-big">$400</div></div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">3–5 days</div></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-status-pill">Live</span></div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell">
+        <div class="pricing-track">Longevity</div>
+        <div class="pricing-compounds-text">NAD+ / Epithalon</div>
+      </div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">Included</div></div>
+      <div class="pricing-cell"><div class="pricing-price-big">$400</div></div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">3–5 days</div></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-status-pill">Live</span></div>
+    </div>
+    <div class="pricing-row">
+      <div class="pricing-cell">
+        <div class="pricing-track">Energy &amp; Mental</div>
+        <div class="pricing-compounds-text">NAD+</div>
+      </div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">Included</div></div>
+      <div class="pricing-cell"><div class="pricing-price-big">$380</div></div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">3–5 days</div></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-status-pill">Live</span></div>
+    </div>
+    <div class="pricing-row" style="opacity:0.4">
+      <div class="pricing-cell">
+        <div class="pricing-track">Recovery &amp; Resilience</div>
+        <div class="pricing-compounds-text">BPC-157 / TB-500</div>
+      </div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center">Included</div></div>
+      <div class="pricing-cell"><div class="pricing-price-big" style="color:var(--gray-9)">TBD</div></div>
+      <div class="pricing-cell"><div class="pricing-val" style="text-align:center;color:var(--gray-9)">Q4 2026</div></div>
+      <div class="pricing-cell" style="align-items:center"><span class="pricing-status-pill dim">Waitlist</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ════════════════════════════════════════════════════════════ -->
+<section class="faq-section" id="faq">
+  <div class="faq-left">
+    <div class="faq-left-title">FAQ</div>
+    <div class="faq-left-sub">First time with a peptide protocol?</div>
+    <p class="faq-left-p">Everything you need to know before you start. If you have clinical questions, your prescribing physician answers them through the member portal.</p>
+    <button class="btn-black" onclick="document.getElementById('get-started').scrollIntoView({behavior:'smooth'})">Start My Protocol</button>
+  </div>
+
+  <div class="faq-right">
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-text">Is Lagree 30A my doctor?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">No. Lagree 30A is a referral partner — not a medical provider. All clinical decisions are made by a licensed physician through the Peptiq Med program. Lagree 30A never handles, stores, or administers any compound. It's the same legal position as a gym that refers members to a physical therapist.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-text">Are these FDA approved?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">The compounds in your protocol are prepared by a licensed 503A compounding pharmacy — the same type of facility that makes individualized medications when commercial versions aren't available. Sermorelin and NAD+ are fully compoundable today. Nothing ships without a valid prescription from a licensed physician.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-text">What does the telehealth consult involve?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">You complete a 5-minute health intake — current medications, health history, goals, and a signed informed consent. A board-certified physician reviews it, typically within 4 hours. In states requiring a synchronous visit, a brief video call is scheduled. The physician issues your prescription directly to the pharmacy.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-text">Can I cancel?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Yes. Cancel anytime through the member portal. Cancellations more than 5 days before your next billing date take effect that month. No penalties, no friction.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-text">What about Recovery &amp; Resilience — BPC-157?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">BPC-157 and TB-500 are before the FDA Pharmacy Compounding Advisory Committee for reclassification on July 23–24, 2026. We only use pharmacy-grade compounds from a licensed 503A pharmacy — we don't source research-grade products as a workaround. Once the FDA final rule publishes (estimated Q4 2026), the Recovery track launches. Join the waitlist to be first in line.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-text">How is my health data protected?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">All intake data flows through a HIPAA-compliant system. Lagree 30A has no access to your individually identifiable health information. Your data is shared only with the prescribing physician and the compounding pharmacy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER CTA ═════════════════════════════════════════════════════ -->
+<section class="footer-cta">
+  <div class="fca-left">
+    <div class="fca-label">Lagree30A × Peptiq Med</div>
+    <div class="fca-title">
+      Strength in
+      <br>Stillness.
+      <em>Power in precision.</em>
+    </div>
+  </div>
+  <div class="fca-right">
+    <p class="fca-desc">
+      You already do the hard part. Let the protocol handle the rest. A physician reviews the same day. Your first protocol ships within a week.
+    </p>
+    <div class="fca-cta-group">
+      <button class="btn-white">Start My Protocol →</button>
+    </div>
+    <div class="fca-trust">
+      <span class="fca-trust-item">Board-Certified MDs</span>
+      <span class="fca-trust-item">503A Pharmacy</span>
+      <span class="fca-trust-item">HIPAA Compliant</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════════════ -->
+<footer>
+  <div>
+    <div class="footer-brand-name">Lagree30A</div>
+    <div class="footer-brand-sub">Performance Protocol · Powered by Peptiq Med</div>
+  </div>
+  <ul class="footer-links-center">
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Service</a></li>
+    <li><a href="#">Member Portal</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="footer-right">
+    <div class="footer-disclaimer">
+      Lagree 30A is a referral partner, not a medical provider. Clinical decisions are made by licensed physicians through Peptiq Med. These statements have not been evaluated by the FDA. © 2026 Peptiq Med, LLC.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
